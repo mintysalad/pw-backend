@@ -8,11 +8,11 @@
 <body>
     
     <h1>Turma de {{ info.curso }}</h1>
-    <p>Turno: {{ info.turno }} || Total: {{ info.total }}</p>
+    <p>Turno: {{info.turno}} || Total: {{ info.total }}</p>
 
     <h2>Lista de Alunos:</h2>
     <ul>
-        {% for aluno in aluno %}
+        {% for aluno in alunos %}
             <li>{{ aluno }}</li>
         {% endfor %}
     </ul>
