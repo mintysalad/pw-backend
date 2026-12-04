@@ -8,8 +8,9 @@ def inicio():
         "index.html",
         titulo="Meu Site Incrível",
         mensagem="Bem-vindo(a)",
-        autor="Pietra"
-        )
+        autor="Pietra",
+        clima="Ensolarado"
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)
