@@ -3,17 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeria de Imagens</title>
+    <title>Calculadora Flask</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> <!--Por passar pelo Flask (servidor) antes, escrevemos em "Jinja2"-->
 </head>
 <body>
     
-<h1>Minhas Imagens</h1>
+    <h1>Calculadora</h1>
 
-<div class="galeria">
-    <img src="{{ url_for('static', filename='images/snowmeimei.jpg') }}">
-    <img src="{{ url_for('static', filename='images/soup.jpg') }}">
-</div>
+    <form action="POST">
+        <div class="campo">
+            <label><strong>Primeiro número:</strong></label>
+            <br><br>
+            <input type="number" step="any" name="num1" required>
+        </div>
+
+        <div class="campo">
+            <label><strong>Operação</strong></label>
+            <br><br>
+            <select name="operacao">
+                <option value="soma">Somar(+)</option>
+                <option value="subtracao">Subtrair(-)</option>
+                <option value="multiplicacao">Multiplicar(X)</option>
+                <option value="divisao">Dividir(/)</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label><strong>Segundo número:</strong></label>
+            <br><br>
+            <input type="number" step="any" name="num2" required>
+        </div>
+        <button type="submit">Calcular</button>
+    </form>
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
+
+    {% if resultado is not none %}
+        <div class="resultado">
+            Resultado: <strong>{{ resultado }}</strong>
+        </div>
+    {% endif %}    
 
 </body>
 </html>
